@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product ? 'Edit' : 'Add' %> Product · DealBlast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            display: flex;
+        }
+        .sidebar {
+            width: 260px;
+            background: white;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            border-right: 1px solid #EEF0F7;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            color: #6C6C6C;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+        .nav-item.active {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+        }
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 30px;
+        }
+        .form-container {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid #EEF0F7;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group.full-width { grid-column: span 2; }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #EEF0F7;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #C850C0;
+            outline: none;
+        }
+        .submit-btn {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .error {
+            background: #FFE5E5;
+            color: #FF3B6F;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">dealblast</div>
+        <a href="/admin/dashboard" class="nav-item"><i class="fas fa-chart-pie"></i>Dashboard</a>
+        <div class="nav-item active"><i class="fas fa-box"></i>Products</div>
+    </div>
+    
+    <div class="main-content">
+        <div class="header" style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <h1><%= product ? 'Edit Product' : 'Add New Product' %></h1>
+            <a href="/admin/products" style="color: #8E8E8E;">← Back</a>
+        </div>
+        
+        <div class="form-container">
+            <% if (locals.error) { %>
+                <div class="error"><i class="fas fa-exclamation-circle"></i> <%= error %></div>
+            <% } %>
+            
+            <form method="POST" action="<%= product ? '/admin/products/edit/' + product.id : '/admin/products/add' %>" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Product Name *</label>
+                        <input type="text" name="name" value="<%= product ? product.name : '' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Brand *</label>
+                        <input type="text" name="brand" value="<%= product ? product.brand : '' %>" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" rows="3"><%= product ? product.description : '' %></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹) *</label>
+                        <input type="number" name="price" value="<%= product ? product.price : '' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>MRP (₹) *</label>
+                        <input type="number" name="mrp" value="<%= product ? product.mrp : '' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount %</label>
+                        <input type="number" name="discount" value="<%= product ? product.discount : '0' %>">
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select name="category_id" required>
+                            <option value="">Select</option>
+                            <% categories.forEach(cat => { %>
+                                <option value="<%= cat.id %>" <%= product && product.category_id == cat.id ? 'selected' : '' %>><%= cat.name %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Tag</label>
+                        <input type="text" name="product_tag" value="<%= product ? product.product_tag : '' %>" placeholder="⚡ 50% OFF">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Affiliate Link *</label>
+                        <input type="url" name="affiliate_link" value="<%= product ? product.affiliate_link : '' %>" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Product Image</label>
+                        <input type="file" name="image" accept="image/*" <%= product ? '' : 'required' %>>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; gap: 20px;">
+                            <label><input type="checkbox" name="is_featured" <%= product && product.is_featured ? 'checked' : '' %>> Featured</label>
+                            <label><input type="checkbox" name="is_bestseller" <%= product && product.is_bestseller ? 'checked' : '' %>> Bestseller</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-save"></i> <%= product ? 'Update' : 'Save' %> Product</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

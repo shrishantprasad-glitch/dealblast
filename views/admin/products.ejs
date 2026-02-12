@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products · DealBlast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            display: flex;
+        }
+        .sidebar {
+            width: 260px;
+            background: white;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            border-right: 1px solid #EEF0F7;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            color: #6C6C6C;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+        }
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 30px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 28px; font-weight: 700; }
+        .add-btn {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #EEF0F7;
+            display: flex;
+            gap: 16px;
+        }
+        .product-img {
+            width: 80px;
+            height: 80px;
+            background: #F5F7FF;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-img img {
+            max-width: 70px;
+            max-height: 70px;
+            object-fit: contain;
+        }
+        .product-info { flex: 1; }
+        .product-title { font-weight: 700; }
+        .product-price { font-size: 18px; font-weight: 800; }
+        .edit-btn, .delete-btn {
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .edit-btn { background: #F5F7FF; color: #4158D0; }
+        .delete-btn { background: #FFE5E5; color: #FF3B6F; }
+        .success {
+            background: #E3FCE9;
+            color: #0F7B3A;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">dealblast</div>
+        <a href="/admin/dashboard" class="nav-item"><i class="fas fa-chart-pie"></i>Dashboard</a>
+        <div class="nav-item active"><i class="fas fa-box"></i>Products</div>
+        <a href="/admin/logout" class="nav-item" style="margin-top: 50px;"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <h1>Products</h1>
+            <a href="/admin/products/add" class="add-btn"><i class="fas fa-plus"></i> Add Product</a>
+        </div>
+        
+        <% if (locals.success) { %>
+            <div class="success"><i class="fas fa-check-circle"></i> <%= success %></div>
+        <% } %>
+        
+        <div class="product-grid">
+            <% if (products.length > 0) { %>
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title"><%= product.name?.slice(0, 30) %></div>
+                            <div style="color: #8E8E8E;"><%= product.brand %></div>
+                            <div class="product-price">₹<%= product.price %></div>
+                            <div style="margin-top: 10px;">
+                                <a href="/admin/products/edit/<%= product.id %>" class="edit-btn"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="/admin/products/delete/<%= product.id %>" class="delete-btn" onclick="return confirm('Delete this product?')"><i class="fas fa-trash"></i> Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px; background: white; border-radius: 24px;">
+                    <i class="fas fa-box-open" style="font-size: 60px; color: #C850C0;"></i>
+                    <h3 style="margin-top: 20px;">No products yet</h3>
+                    <a href="/admin/products/add" style="background: linear-gradient(145deg, #4158D0, #C850C0); color: white; padding: 14px 30px; border-radius: 40px; text-decoration: none; display: inline-block; margin-top: 20px;">Add Product</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

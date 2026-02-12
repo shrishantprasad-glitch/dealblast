@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login · DealBlast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            max-width: 400px;
+            width: 90%;
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sub { color: #8E8E8E; margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; }
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid #EEF0F7;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+        input:focus {
+            border-color: #C850C0;
+            outline: none;
+            box-shadow: 0 8px 20px rgba(200,80,192,0.1);
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .error {
+            background: #FFE5E5;
+            color: #FF3B6F;
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">dealblast</div>
+        <div class="sub">Admin Panel · Sign in</div>
+        
+        <% if (locals.error) { %>
+            <div class="error"><i class="fas fa-exclamation-circle"></i> <%= error %></div>
+        <% } %>
+        
+        <form method="POST" action="/admin/login">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="admin" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit">Login to Dashboard</button>
+        </form>
+    </div>
+</body>
+</html>

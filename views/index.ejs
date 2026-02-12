@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DealBlast · Best Deals in India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7FF;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        .app-header {
+            background: linear-gradient(135deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+            padding: 20px 20px 28px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .logo-main {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+        }
+        .logo-badge {
+            background: #FFE500;
+            color: #1E1E1E;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 30px;
+            margin-left: 8px;
+        }
+        .header-actions i {
+            font-size: 22px;
+            color: white;
+            margin-left: 16px;
+        }
+        .search-box {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .search-box i { color: white; }
+        .search-box input {
+            background: transparent;
+            border: none;
+            width: 100%;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+        .search-box input::placeholder { color: rgba(255,255,255,0.8); }
+        
+        .categories-pill {
+            padding: 20px 20px 12px;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .categories-pill::-webkit-scrollbar { display: none; }
+        .pill-item {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid #EEF0F7;
+            text-decoration: none;
+            color: #1E1E1E;
+        }
+        .pill-item i { color: #C850C0; }
+        
+        .hero-card {
+            margin: 8px 20px 28px;
+            background: linear-gradient(145deg, #FFE5F1, #FFF0E6);
+            border-radius: 30px;
+            padding: 28px 24px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-left h4 {
+            color: #C850C0;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .hero-left h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .hero-badge {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-icon {
+            font-size: 90px;
+            opacity: 0.2;
+            color: #C850C0;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .section-header {
+            padding: 12px 20px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .section-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .view-link {
+            color: #8E8E8E;
+            font-weight: 600;
+            text-decoration: none;
+            background: #F5F7FF;
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+        
+        .product-scroll {
+            display: flex;
+            gap: 16px;
+            padding: 8px 20px 24px;
+            overflow-x: auto;
+        }
+        .product-scroll::-webkit-scrollbar { display: none; }
+        
+        .product-card {
+            min-width: 210px;
+            background: white;
+            border-radius: 28px;
+            padding: 18px;
+            border: 1px solid #EEF0F7;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-image {
+            height: 170px;
+            background: #F5F7FF;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .product-image img {
+            max-width: 100%;
+            max-height: 140px;
+            object-fit: contain;
+        }
+        .product-tag {
+            background: linear-gradient(145deg, #4158D0, #C850C0);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+        .product-brand {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .product-name {
+            font-size: 14px;
+            color: #6C6C6C;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #FFE500;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .current-price {
+            font-size: 22px;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .old-price {
+            font-size: 15px;
+            color: #A0A0A0;
+            text-decoration: line-through;
+        }
+        .discount {
+            font-size: 14px;
+            font-weight: 800;
+            color: #FF3B6F;
+            background: rgba(255,59,111,0.1);
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+        .affiliate-btn {
+            background: #1E1E1E;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 8px 20px 24px;
+        }
+        .grid-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            border: 1px solid #EEF0F7;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .grid-card .product-image {
+            height: 140px;
+            margin-bottom: 12px;
+        }
+        
+        .trust-strip {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: linear-gradient(145deg, #FFF5E6, #FFE5F1);
+            margin: 8px 20px 28px;
+            border-radius: 50px;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+        .trust-item i {
+            color: #C850C0;
+            font-size: 20px;
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px 24px;
+            border-top: 2px solid #EEF0F7;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #A0A0A0;
+            text-decoration: none;
+        }
+        .nav-item i { font-size: 24px; }
+        .nav-item.active { color: #C850C0; }
+        .nav-item.active i { color: #C850C0; }
+        .content { padding-bottom: 90px; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="header-row">
+                <div style="display: flex; align-items: center;">
+                    <span class="logo-main">dealblast</span>
+                    <span class="logo-badge">INDIA</span>
+                </div>
+                <div class="header-actions">
+                    <i class="far fa-bell"></i>
+                    <i class="far fa-user-circle"></i>
+                </div>
+            </div>
+            <form action="/search" method="GET" class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="q" placeholder="Search 1 crore+ products...">
+            </form>
+        </div>
+
+        <div class="categories-pill">
+            <% categories.forEach(cat => { %>
+                <a href="/category/<%= cat.id %>" class="pill-item">
+                    <i class="fas <%= cat.icon %>"></i> <%= cat.name %>
+                </a>
+            <% }) %>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-left">
+                <h4>⚡ FLASH SALE</h4>
+                <h2>Up to 70% Off<br>+ Extra 10%</h2>
+                <span class="hero-badge">Shop Now <i class="fas fa-bolt"></i></span>
+            </div>
+            <i class="fas fa-tag hero-icon"></i>
+        </div>
+
+        <div class="section-header">
+            <h2><i class="fas fa-fire" style="color: #FF3B6F;"></i> Hot Deals</h2>
+            <a href="#" class="view-link">View all <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="product-scroll">
+            <% hotDeals.slice(0, 5).forEach(product => { %>
+                <a href="/go/<%= product.id %>" class="product-card" target="_blank">
+                    <span class="product-tag"><%= product.product_tag || '⚡ ' + product.discount + '% OFF' %></span>
+                    <div class="product-image">
+                        <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                    </div>
+                    <div class="product-brand"><%= product.brand %></div>
+                    <div class="product-name"><%= product.name %></div>
+                    <div style="margin-bottom: 12px;">
+                        <span class="rating"><i class="fas fa-star"></i> <%= product.rating %></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="current-price">₹<%= product.price %></span>
+                        <span class="old-price">₹<%= product.mrp %></span>
+                        <span class="discount"><%= product.discount %>% off</span>
+                    </div>
+                    <button class="affiliate-btn">Buy Now <i class="fas fa-arrow-right"></i></button>
+                </a>
+            <% }) %>
+        </div>
+
+        <div class="section-header">
+            <h2><i class="fas fa-crown" style="color: #FFD700;"></i> Featured</h2>
+            <a href="#" class="view-link">View all</a>
+        </div>
+
+        <div class="products-grid">
+            <% featuredProducts.slice(0, 4).forEach(product => { %>
+                <a href="/go/<%= product.id %>" class="grid-card" target="_blank">
+                    <div class="product-image">
+                        <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                    </div>
+                    <div class="product-brand"><%= product.brand %></div>
+                    <div class="product-name"><%= product.name.slice(0, 30) %></div>
+                    <div style="margin-bottom: 8px;">
+                        <span class="rating"><i class="fas fa-star"></i> <%= product.rating %></span>
+                    </div>
+                    <div class="price-row" style="margin-bottom: 12px;">
+                        <span class="current-price">₹<%= product.price %></span>
+                        <span class="old-price">₹<%= product.mrp %></span>
+                    </div>
+                    <button class="affiliate-btn" style="padding: 12px;">Shop Now</button>
+                </a>
+            <% }) %>
+        </div>
+
+        <div class="trust-strip">
+            <div class="trust-item"><i class="fas fa-truck"></i> Free Shipping</div>
+            <div class="trust-item"><i class="fas fa-shield"></i> Secure</div>
+            <div class="trust-item"><i class="fas fa-rotate-left"></i> Returns</div>
+            <div class="trust-item"><i class="fas fa-headset"></i> 24/7</div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="/" class="nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="#" class="nav-item"><i class="fas fa-compass"></i><span>Explore</span></a>
+            <a href="#" class="nav-item"><i class="fas fa-tag"></i><span>Deals</span></a>
+            <a href="#" class="nav-item"><i class="far fa-heart"></i><span>Saved</span></a>
+            <a href="#" class="nav-item"><i class="far fa-user"></i><span>Profile</span></a>
+        </div>
+        <div style="height: 80px;"></div>
+    </div>
+</body>
+</html>
